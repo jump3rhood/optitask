@@ -1,4 +1,4 @@
-const BASE = '/api/auth'
+const BASE = `${import.meta.env.VITE_API_URL}/api/auth`
 
 async function request(path, body, token) {
   const headers = { 'Content-Type': 'application/json' }
@@ -16,5 +16,5 @@ async function request(path, body, token) {
 }
 
 export const register = (payload) => request('/register', payload)
-export const login    = (payload) => request('/login', payload)
-export const me       = (token)   => request('/me', null, token)
+export const login = (payload) => request('/login', payload)
+export const me = (token) => request('/me', null, token)

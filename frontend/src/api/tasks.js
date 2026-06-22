@@ -1,4 +1,4 @@
-const BASE = '/api/tasks'
+const BASE = `${import.meta.env.VITE_API_URL}/api/tasks`
 
 async function req(method, path, token, body) {
   const res = await fetch(`${BASE}${path}`, {
@@ -14,10 +14,11 @@ async function req(method, path, token, body) {
   return data
 }
 
-export const listTasks   = (token)         => req('GET',    '',                  token)
-export const createTask  = (token, body)   => req('POST',   '',                  token, body)
-export const updateTask  = (token, id, b)  => req('PUT',    `/${id}`,            token, b)
-export const deleteTask  = (token, id)     => req('DELETE', `/${id}`,            token)
-export const listBin     = (token)         => req('GET',    '/bin/list',         token)
-export const restoreTask = (token, id)     => req('POST',   `/${id}/restore`,    token)
-export const permDelete  = (token, id)     => req('DELETE', `/${id}/permanent`,  token)
+export const listTasks = (token) => req('GET', '', token)
+export const createTask = (token, body) => req('POST', '', token, body)
+export const updateTask = (token, id, b) => req('PUT', `/${id}`, token, b)
+export const deleteTask = (token, id) => req('DELETE', `/${id}`, token)
+export const listBin = (token) => req('GET', '/bin/list', token)
+export const restoreTask = (token, id) => req('POST', `/${id}/restore`, token)
+export const permDelete = (token, id) =>
+  req('DELETE', `/${id}/permanent`, token)
