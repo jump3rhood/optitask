@@ -67,7 +67,7 @@ export default function Bin() {
   const confirmTask = binTasks.find((t) => t.id === confirmId)
 
   return (
-    <div className="p-8 max-w-3xl mx-auto w-full">
+    <div className="px-4 py-6 sm:px-8 sm:py-8 max-w-3xl mx-auto w-full">
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-gray-900">Bin</h1>
         <p className="text-gray-400 text-sm mt-0.5">
@@ -85,7 +85,7 @@ export default function Bin() {
       ) : (
         <div className="space-y-3">
           {binTasks.map((task) => (
-            <div key={task.id} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 flex items-start gap-4 opacity-75 hover:opacity-100 transition-opacity">
+            <div key={task.id} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 flex flex-col sm:flex-row sm:items-start gap-3 opacity-75 hover:opacity-100 transition-opacity">
               <div className="flex-1 min-w-0">
                 <h3 className="text-sm font-semibold text-gray-700 line-through truncate">{task.title}</h3>
                 {task.description && (
@@ -95,7 +95,7 @@ export default function Bin() {
                   Deleted {timeAgo(task.deleted_at)}
                 </p>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-2 sm:shrink-0">
                 <button
                   onClick={() => handleRestore(task.id)}
                   className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors"

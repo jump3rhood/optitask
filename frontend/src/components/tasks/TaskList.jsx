@@ -83,7 +83,7 @@ export default function TaskList({ view, onEdit, onNewTask }) {
   }
 
   return (
-    <div className="p-8 max-w-3xl mx-auto w-full">
+    <div className="px-4 py-6 sm:px-8 sm:py-8 max-w-3xl mx-auto w-full">
       {/* Header */}
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-gray-900">{meta.title}</h1>
